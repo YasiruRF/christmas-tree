@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Snowflake, Gift, Star } from 'lucide-react';
 
 const ChristmasCard = () => {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [showMessage, setShowMessage] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     // Show message after a short delay
@@ -13,16 +14,44 @@ const ChristmasCard = () => {
       setShowMessage(true);
     }, 1000);
     
+    // Try to play audio automatically
+    const playAudio = () => {
+      if (audioRef.current) {
+        audioRef.current.volume = 0.3;
+        audioRef.current.play().catch(error => {
+          console.log("Auto-play prevented:", error);
+          setIsPlaying(false);
+        });
+      }
+    };
+    
+    // Play audio when component mounts
+    playAudio();
+    
     return () => clearTimeout(timer);
   }, []);
 
   const toggleMusic = () => {
-    setIsPlaying(!isPlaying);
-    // In a real app, this would control actual music playback
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play().catch(error => {
+          console.log("Play failed:", error);
+        });
+      }
+      setIsPlaying(!isPlaying);
+    }
   };
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 flex flex-col items-center justify-center p-4">
+      {/* Hidden audio element */}
+      <audio ref={audioRef} loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+      
       {/* Snowflakes */}
       {[...Array(30)].map((_, i) => (
         <Snowflake
