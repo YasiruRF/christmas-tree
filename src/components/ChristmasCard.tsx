@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Snowflake, Gift, Tree, Star } from 'lucide-react';
+import { Snowflake, Gift, Star } from 'lucide-react';
 
 const ChristmasCard = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -40,9 +40,18 @@ const ChristmasCard = () => {
         />
       ))}
 
-      {/* Christmas Tree */}
+      {/* Christmas Tree - using a custom tree shape */}
       <div className="relative mb-8 animate-bounce-slow">
-        <Tree className="text-green-600" size={120} />
+        <div className="text-green-600 w-24 h-24">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            {/* Tree layers */}
+            <polygon points="50,0 20,30 80,30" fill="currentColor" />
+            <polygon points="50,20 25,50 75,50" fill="currentColor" />
+            <polygon points="50,40 30,70 70,70" fill="currentColor" />
+            {/* Tree trunk */}
+            <rect x="45" y="70" width="10" height="15" fill="#8B4513" />
+          </svg>
+        </div>
         <Star className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-yellow-400 animate-pulse" size={30} />
       </div>
 
