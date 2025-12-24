@@ -1,0 +1,92 @@
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { Snowflake, Gift, Tree, Star } from 'lucide-react';
+
+const ChristmasCard = () => {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [showMessage, setShowMessage] = useState(false);
+
+  useEffect(() => {
+    // Show message after a short delay
+    const timer = setTimeout(() => {
+      setShowMessage(true);
+    }, 1000);
+    
+    return () => clearTimeout(timer);
+  }, []);
+
+  const toggleMusic = () => {
+    setIsPlaying(!isPlaying);
+    // In a real app, this would control actual music playback
+  };
+
+  return (
+    <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 flex flex-col items-center justify-center p-4">
+      {/* Snowflakes */}
+      {[...Array(30)].map((_, i) => (
+        <Snowflake
+          key={i}
+          className="absolute text-white animate-fall"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * -20}%`,
+            animationDelay: `${Math.random() * 5}s`,
+            animationDuration: `${5 + Math.random() * 10}s`,
+            opacity: 0.7 + Math.random() * 0.3,
+            width: `${10 + Math.random() * 15}px`,
+            height: `${10 + Math.random() * 15}px`,
+          }}
+        />
+      ))}
+
+      {/* Christmas Tree */}
+      <div className="relative mb-8 animate-bounce-slow">
+        <Tree className="text-green-600" size={120} />
+        <Star className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-yellow-400 animate-pulse" size={30} />
+      </div>
+
+      {/* Animated Message */}
+      <div className={`text-center mb-8 transition-all duration-1000 ${showMessage ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 animate-glow">
+          Merry Christmas!
+        </h1>
+        <p className="text-xl md:text-2xl text-red-200 font-light">
+          Wishing you joy and peace this holiday season
+        </p>
+      </div>
+
+      {/* Animated Gifts */}
+      <div className="flex space-x-4 mb-8">
+        {[...Array(3)].map((_, i) => (
+          <Gift
+            key={i}
+            className="text-red-500 animate-bounce"
+            style={{
+              animationDelay: `${i * 0.2}s`,
+              animationDuration: '2s',
+              width: '40px',
+              height: '40px',
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Music Control */}
+      <button
+        onClick={toggleMusic}
+        className="mt-4 px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center space-x-2 transition-all transform hover:scale-105 active:scale-95"
+      >
+        <div className={`w-4 h-4 ${isPlaying ? 'bg-white' : 'border-l-8 border-l-white border-t-4 border-t-transparent border-b-4 border-b-transparent'}`}></div>
+        <span>{isPlaying ? 'Pause Music' : 'Play Music'}</span>
+      </button>
+
+      {/* Decorative Elements */}
+      <div className="absolute top-10 left-4 w-8 h-8 rounded-full bg-red-500 animate-ping opacity-20"></div>
+      <div className="absolute bottom-20 right-6 w-6 h-6 rounded-full bg-yellow-400 animate-ping opacity-30"></div>
+      <div className="absolute top-1/3 right-10 w-4 h-4 rounded-full bg-green-400 animate-ping opacity-40"></div>
+    </div>
+  );
+};
+
+export default ChristmasCard;
